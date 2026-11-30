@@ -105,4 +105,6 @@ node --check spatial-scene.js
 node --check separation-worker.js
 ```
 
-The original Site release was exercised in Chrome on November 11, 2026 for eight-second model inference, movable stems, playback, solo, Stereo/Spatial comparison, single-file decoding, and WAV export. That historical verification applies to the original vendored-runtime distribution. This public copy changes runtime delivery and adds embedding styles; deployment and browser checks for the public copy must be evaluated separately.
+The original Site release was exercised in Chrome on November 11, 2026 for eight-second model inference, movable stems, playback, solo, Stereo/Spatial comparison, single-file decoding, and WAV export. That historical verification applies to the original vendored-runtime distribution.
+
+On November 30, 2026, the public GitHub Pages build was exercised inside the portfolio's cross-origin iframe. An eight-second synthesized mix ran through Demucs and returned six estimated stems; original and separated audio playback, keyboard source-position and height changes, and Stereo/Spatial switching worked. The Overhead preset worked in a 390px-wide frame, and there was no horizontal overflow at 375px content width. Closing the studio removed its iframe and returned keyboard focus; the control worked with Enter. Export reached “Mix exported,” but automated download-event capture timed out, so the downloaded WAV was not verified in this pass. Native fullscreen was unavailable in the automation environment; the fallback message and Open full studio link worked.
