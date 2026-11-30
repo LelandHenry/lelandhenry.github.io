@@ -1,0 +1,10 @@
+{
+  "name": "updog-spatial-lab",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser music separation and interactive binaural spatial mixing.",
+  "scripts": {
+    "test": "node --test tests/separation-core.test.mjs"
+  }
+}

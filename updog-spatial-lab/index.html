@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e1112">
+  <meta name="description" content="Give every sound a place. Upload a song, separate its stems with Demucs, and build a spatial headphone mix in UpDog Spatial Lab.">
+  <title>UpDog — Spatial Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./alive.css">
+  <link rel="stylesheet" href="./embed.css">
+</head>
+<body>
+  <script>if (new URLSearchParams(window.location.search).get("embed") === "1") document.body.classList.add("is-embedded");</script>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="UpDog Spatial Lab home">
+      <svg class="brand-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true"><path d="M7 18.5v-3a12 12 0 0 1 24 0v3M8 17H5v12h6V17H8Zm22 0h3v12h-6V17h3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 20.5v4m10-4v4m-9 6c2.8 1.9 5.2 1.9 8 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>updog<span class="brand-period">.</span></span><span class="brand-divider"></span><span class="brand-product">SPATIAL LAB</span>
+    </a>
+    <nav class="topnav" aria-label="Main"><span class="nav-active">Studio</span><button id="how-button" class="nav-link">How it works</button></nav>
+    <div class="topbar-right"><span class="prototype"><i></i> WORKING DEMO</span><button id="motion-toggle" class="motion-toggle" aria-label="Animated interface" aria-pressed="true" title="Turn decorative breathing motion on or off"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion on</span></button><button id="export-button" class="button small" disabled><span data-icon="download"></span> Export mix</button></div>
+  </header>
+  <main>
+    <section class="intro" aria-label="Welcome">
+      <div><div class="eyebrow">YOUR MUSIC. A NEW DIMENSION.</div><h1>Give every sound a place<span>.</span></h1><p>Pull your music apart. Put it all around you.</p></div>
+      <div class="headphone-tip"><span data-icon="headphones"></span><div>Made for headphones<small>Put them on. Step inside.</small></div></div>
+    </section>
+    <p class="embed-tip">Put on headphones, press Play, then drag a sound to hear it move.</p>
+    <div class="workspace">
+      <aside class="sources-panel panel" aria-label="Your sound sources">
+        <div class="panel-heading"><h2>Source material</h2><span class="section-no">01</span></div>
+        <button id="upload-button" class="upload-zone"><span class="upload-icon" data-icon="upload"></span><strong>Drop a song here</strong><span>or click to browse your files</span><small>MP3, WAV, FLAC & more · up to 100 MB</small></button>
+        <input type="file" id="song-input" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac,.aiff,.opus" hidden>
+        <input type="file" id="stems-input" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac,.aiff,.opus" multiple hidden>
+        <div class="session-card"><div class="album-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="session-copy"><strong id="session-name">After Hours</strong><span id="session-detail">Original synth demo · 6 stems</span></div><span class="tiny-badge" id="session-badge">DEMO</span></div>
+        <button id="separate-button" class="button ai-button" aria-label="Separate instruments" disabled><span class="ai-orb" aria-hidden="true"><span data-icon="sparkles"></span></span><span class="button-copy"><strong>Separate instruments</strong><small>Find the layers within</small></span><span class="ai-tag" aria-hidden="true">AI</span></button>
+        <div id="source-notice" class="source-notice">Six original synth tracks, ready to explore.</div>
+        <div class="sources-heading"><h3>Sound sources <span id="source-count">6</span></h3><button id="import-button" class="text-button" title="Import your own aligned stem files">+ Import stems</button></div>
+        <div id="stem-list" class="stem-list"></div>
+        <div class="source-footer"><button id="demo-button" class="text-button"><span data-icon="refresh"></span> Reload demo</button><span class="local-indicator"><i></i> Audio stays local</span></div>
+      </aside>
+
+      <section class="stage-panel panel" aria-labelledby="space-heading">
+        <div class="panel-heading stage-heading"><div><h2 id="space-heading">Your listening space</h2><span class="panel-subtitle">You’re at the center. Everything else is up to you.</span></div><span class="live-badge"><i></i> <span id="render-mode">BINAURAL</span></span></div>
+        <div class="scene-wrap" id="scene-wrap"><canvas id="scene" tabindex="0" role="img" aria-label="Interactive three-dimensional sound space. Select an instrument from the source list and use the position sliders, or drag a sound here. Arrow keys move the selected sound; Shift and up or down change height."></canvas>
+          <div class="scene-tools"><div class="segmented" aria-label="Scene view"><button id="view-3d" class="active" aria-pressed="true">3D view</button><button id="view-top" aria-pressed="false">Top view</button></div><button id="reset-camera" class="icon-button" aria-label="Reset camera" title="Reset camera"><span data-icon="expand"></span></button></div>
+          <div class="scene-caption"><span class="hint-dot"></span><span>Drag a sound to move it <b>·</b> Shift + drag to lift <b>·</b> Drag empty space to orbit</span></div>
+          <div id="scene-loading" class="scene-loading" hidden>Preparing the demo…</div>
+        </div>
+        <div class="space-bottom"><div class="presets"><span class="label-mini">ARRANGEMENT</span><button data-preset="surround" class="preset active">Around you</button><button data-preset="stage" class="preset">On stage</button><button data-preset="overhead" class="preset">Overhead</button></div><div class="bypass"><span>Stereo</span><button id="spatial-toggle" class="switch on" role="switch" aria-checked="true" aria-label="Enable spatial audio"><i></i></button><span class="active">Spatial</span></div></div>
+      </section>
+
+      <aside class="inspector panel" aria-labelledby="inspector-heading">
+        <div class="panel-heading"><h2 id="inspector-heading">Shape the sound</h2><span class="section-no">02</span></div>
+        <div class="selected-source"><span id="selected-icon" class="selected-icon" data-icon="wave"></span><div><span class="label-mini">SELECTED SOURCE</span><h3 id="selected-name">Lead</h3></div><span id="selected-color" class="color-dot"></span></div>
+        <div class="inspector-actions"><button id="mute-button" class="button small" aria-pressed="false"><span data-icon="volume"></span> Mute</button><button id="solo-button" class="button small" aria-pressed="false"><span data-icon="headphones"></span> Solo</button></div>
+        <div class="control-group"><div class="control-title"><label for="position-x">Left / right</label><output id="value-x">0.0 m</output></div><input type="range" id="position-x" min="-4" max="4" step="0.1" value="0"><div class="range-labels"><span>LEFT</span><span>RIGHT</span></div></div>
+        <div class="control-group"><div class="control-title"><label for="position-z">Front / back</label><output id="value-z">0.0 m</output></div><input type="range" id="position-z" min="-4" max="4" step="0.1" value="0"><div class="range-labels"><span>FRONT</span><span>BEHIND</span></div></div>
+        <div class="control-group"><div class="control-title"><label for="position-y">Height</label><output id="value-y">0.0 m</output></div><input type="range" id="position-y" min="-1.5" max="3" step="0.1" value="0"><div class="range-labels"><span>BELOW</span><span>ABOVE</span></div></div>
+        <div class="control-group level-control"><div class="control-title"><label for="source-level">Source level</label><output id="value-level">0.0 dB</output></div><input type="range" id="source-level" min="-36" max="6" step="0.5" value="0"></div>
+        <div class="listener-control"><div class="control-title"><label for="listener-yaw"><span data-icon="headphones"></span> Turn your head</label><output id="value-yaw">0°</output></div><input type="range" id="listener-yaw" min="-180" max="180" step="5" value="0"><div class="range-labels"><span>−180°</span><button id="face-front" class="text-button">Face front</button><span>180°</span></div></div>
+        <div class="inspector-note"><span data-icon="info"></span><p>Position is relative to your ears. Move a source farther away to soften it.</p></div>
+      </aside>
+
+      <section class="transport panel" aria-label="Playback controls">
+        <div class="playback-controls"><button id="restart-button" class="icon-button" title="Return to start" aria-label="Return to start"><span data-icon="restart"></span></button><button id="play-button" class="play-button" aria-label="Play"><span class="play-core"><span data-icon="play"></span></span><span class="button-hover-label" aria-hidden="true">Play</span></button><button id="loop-button" class="icon-button active" title="Loop" aria-label="Loop playback" aria-pressed="true"><span data-icon="repeat"></span></button></div>
+        <div class="timeline"><div class="timeline-header"><span id="playing-title">AFTER HOURS <span>· ORIGINAL DEMO</span></span><span><b id="current-time">0:00</b><span class="time-slash"> / </span><span id="total-time">0:16</span></span></div><div class="waveform-wrap"><canvas id="waveform" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="16" step="0.05" value="0" aria-label="Playback position"></div></div>
+        <div class="master"><label for="master-volume" aria-label="Master volume"><span data-icon="volume"></span></label><input type="range" id="master-volume" min="0" max="1" step="0.01" value="0.8" aria-label="Master volume"><span id="master-value">80%</span><div class="output-meter" aria-label="Output level"><i id="meter-left"></i><i id="meter-right"></i></div></div>
+      </section>
+    </div>
+    <footer class="studio-footer"><span><i></i> <span id="status-text">Ready to explore</span></span><span>Demucs separation <b>+</b> HRTF spatial audio <span class="footer-version">v0.3</span></span></footer>
+    <nav class="project-links" aria-label="About this project"><a href="https://github.com/LelandHenry/lelandhenry.github.io/tree/main/updog-spatial-lab" target="_blank" rel="noopener noreferrer">Source on GitHub</a><a href="https://lelandhenry.com/#updog-spatial-lab" target="_blank" rel="noopener noreferrer">Leland Henry's portfolio</a><a class="full-studio-link" href="./" target="_blank" rel="noopener noreferrer">Open full studio</a></nav>
+  </main>
+
+  <dialog id="separate-dialog"><form method="dialog" class="dialog-close"><button aria-label="Close" class="icon-button"><span data-icon="close"></span></button></form><span class="dialog-kicker">FROM A MIX TO A SPACE</span><h2>Find the sounds inside.</h2><p>Demucs estimates six stems: vocals, drums, bass, guitar, piano, and other instruments. Separation can leave bleed and artifacts.</p><div class="separation-facts"><span><span data-icon="download"></span> 136 MB model download</span><span><span data-icon="lock"></span> Your audio stays on this device</span></div><label for="separation-range" class="form-label">How much should we separate?</label><select id="separation-range"><option value="30">30-second preview</option><option value="8">8-second quick test</option><option value="full">Whole song (up to 5 minutes)</option></select><label for="clip-start" class="form-label">Preview start (seconds)</label><input id="clip-start" type="number" min="0" step="1" value="0"><p class="dialog-note">Best on a desktop. The first run downloads the model and can take several minutes; processing speed depends on your computer. Keep this tab open.</p><button id="start-separation" class="button primary full"><span data-icon="sparkles"></span> Separate on this device</button></dialog>
+
+  <dialog id="progress-dialog"><!-- Circular inset light inspired by the supplied Uiverse.io / dexter-st example. -->
+    <div class="breathing-loader" aria-hidden="true"><span class="loader-halo"></span><span class="loader-rim"></span><span class="loader-face"></span><span id="loader-word" class="loader-word">Preparing</span><span class="loader-caption">A LITTLE SPACE TO CREATE</span></div><span class="dialog-kicker">MAKING ROOM</span><h2 id="progress-title">Getting things ready…</h2><p id="progress-message" aria-live="polite">Preparing your audio.</p><progress id="separation-progress" max="1" value="0"></progress><div class="progress-meta"><span id="progress-percent">0%</span><span id="progress-elapsed">0:00 elapsed</span></div><p class="dialog-note">This is real model inference on your device. You can cancel at any time and keep your current mix.</p><button id="cancel-separation" class="button full">Cancel separation</button></dialog>
+
+  <dialog id="how-dialog" class="how-dialog"><form method="dialog" class="dialog-close"><button class="icon-button" aria-label="Close"><span data-icon="close"></span></button></form><span class="dialog-kicker">UNDER THE HOOD</span><h2>A little science.<br>A lot of space.</h2><div class="how-step"><span>01</span><div><h3>Start with sound</h3><p>Try the original six-track synth demo, open a song from your computer, or import aligned stems from your DAW. A new song first plays as one full mix.</p></div></div><div class="how-step"><span>02</span><div><h3>Separate the instruments</h3><p>Demucs is the trained model. ONNX Runtime is the engine that runs it here. We process overlapping pieces at 44.1 kHz and blend them back into six estimated stereo stems. This does not isolate every individual instrument.</p></div></div><div class="how-step"><span>03</span><div><h3>Give each stem a position</h3><p>Each source has left/right, front/back, and height coordinates. Web Audio’s HRTF panner adds the ear-specific cues that suggest a direction over headphones. Spatial mode treats each stem as a mono point source; Stereo keeps its original channels. Height and rear cues vary by listener.</p></div></div><div class="how-step"><span>04</span><div><h3>Listen, refine, export</h3><p>Solo sources, change their levels, turn the virtual listener, and compare Stereo with Spatial. Export renders the current static arrangement to a two-channel WAV. This demo does not export Dolby Atmos, model room reflections, or save your audio between visits.</p></div></div><div class="how-links"><a href="https://github.com/facebookresearch/demucs" target="_blank" rel="noopener">Demucs</a><a href="https://huggingface.co/StemSplitio/htdemucs-6s-onnx" target="_blank" rel="noopener">ONNX model</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics" target="_blank" rel="noopener">Spatial audio</a><a href="./BUILD_GUIDE.html" target="_blank" rel="noopener">Build walkthrough</a></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

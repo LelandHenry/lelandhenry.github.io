@@ -1,0 +1,85 @@
+/* Public distribution links and the optional portfolio frame layout. */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 20px 2px 4px;
+  color: #c7d6be;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.project-links a { text-decoration: underline; text-underline-offset: 4px; }
+.project-links a:hover { color: #e4f7d4; }
+.full-studio-link, .embed-tip { display: none; }
+
+/* The frame is an ordinary scrollable document: no clipped panels or scaled UI. */
+body.is-embedded .intro,
+body.is-embedded .prototype,
+body.is-embedded .topnav .nav-active { display: none; }
+body.is-embedded .topbar { height: 58px; padding: 0 18px; gap: 16px; }
+body.is-embedded .topnav { margin: 0 0 0 auto; }
+body.is-embedded .topbar-right { gap: 10px; }
+body.is-embedded main { max-width: none; padding: 12px 16px 18px; }
+body.is-embedded .embed-tip {
+  display: block;
+  margin: 0 0 14px;
+  color: #bbcab5;
+  font-size: 1.143rem;
+  line-height: 1.5;
+}
+body.is-embedded .full-studio-link { display: inline; }
+body.is-embedded .project-links { padding-top: 14px; }
+body.is-embedded .scene-wrap { min-height: 365px; }
+body.is-embedded .stem-list { min-height: 240px; max-height: 300px; }
+
+/* Put the transport first so Play/Pause stays visible even in a short iframe. */
+@media (min-width: 701px) {
+  body.is-embedded .transport {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: sticky;
+    top: 8px;
+    bottom: auto;
+    z-index: 8;
+    min-height: 84px;
+    padding: 12px 20px;
+  }
+  body.is-embedded .sources-panel,
+  body.is-embedded .stage-panel { grid-row: 2; }
+  body.is-embedded .panel-heading { padding-top: 14px; padding-bottom: 13px; }
+  body.is-embedded .upload-zone { padding-top: 12px; padding-bottom: 12px; }
+  body.is-embedded .source-notice { padding-bottom: 10px; }
+  body.is-embedded .source-footer { padding-top: 9px; padding-bottom: 12px; }
+}
+@media (min-width: 1001px) {
+  body.is-embedded .inspector { grid-row: 2; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  body.is-embedded .inspector { grid-row: 3; }
+  body.is-embedded .scene-wrap { min-height: 390px; }
+}
+@media (max-width: 700px) {
+  body.is-embedded .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    min-height: 60px;
+    padding: 10px 12px;
+    gap: 8px 12px;
+  }
+  body.is-embedded .brand { grid-column: 1; }
+  body.is-embedded .topnav { display: flex; grid-column: 2; margin: 0; }
+  body.is-embedded .topnav .nav-link { font-size: 1rem; }
+  body.is-embedded .topbar-right {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  body.is-embedded .motion-toggle { margin-right: auto; }
+  body.is-embedded main { padding: 12px 10px 18px; }
+  body.is-embedded .transport { top: 6px; }
+  body.is-embedded .scene-wrap { min-height: 360px; }
+  body.is-embedded .stem-list { min-height: 0; max-height: 300px; }
+  body.is-embedded .project-links { gap: 12px 18px; }
+}

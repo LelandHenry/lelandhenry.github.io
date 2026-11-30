@@ -1,0 +1,23 @@
+UpDog Spatial Lab third-party notices
+
+ONNX Runtime Web 1.23.2
+Copyright (c) Microsoft Corporation. MIT license: onnxruntime-LICENSE.txt.
+Runtime artifacts fetched on demand from the pinned release (not bundled):
+https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.wasm.min.mjs
+https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort-wasm-simd-threaded.mjs
+https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort-wasm-simd-threaded.wasm
+
+Demucs / HTDemucs
+Copyright (c) Meta Platforms, Inc. and affiliates. MIT license: demucs-LICENSE.txt.
+https://github.com/facebookresearch/demucs
+
+StemSplit demucs-onnx export
+MIT license: stemsplit-LICENSE.txt.
+https://github.com/StemSplit/demucs-onnx
+https://huggingface.co/StemSplitio/htdemucs-6s-onnx
+
+Model weights are downloaded on request, not bundled in this app:
+File: htdemucs_6s_fp16weights.onnx
+Revision: 49df9b6989cf2150840ea65b0bef77a2e471b678
+Bytes: 136428532
+SHA-256: 7ce55792e2231c93fbf92de95f5fd5b3a5e6c89f7db690dfd693e8f1dce56869
